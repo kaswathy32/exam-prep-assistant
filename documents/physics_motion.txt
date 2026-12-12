@@ -1,0 +1,19 @@
+Chapter: Motion and Newton's Laws
+
+Distance and displacement
+Distance is the total length of the path an object travels. Displacement is the shortest straight line from the starting point to the end point, with direction. Distance is a scalar quantity. Displacement is a vector quantity. If you walk around a circular track and come back to the start, your distance is the length of the track, but your displacement is zero.
+
+Speed and velocity
+Speed is distance divided by time. Velocity is displacement divided by time. The SI unit of both is metre per second (m/s). Speed has no direction. Velocity has direction. A car moving in a circle at constant speed has changing velocity, because its direction keeps changing.
+
+Acceleration
+Acceleration is the rate of change of velocity. The formula is a = (v - u) / t, where u is the initial velocity, v is the final velocity and t is the time taken. The SI unit of acceleration is metre per second squared (m/s2). If the velocity decreases, the acceleration is negative. This is also called retardation.
+
+Newton's first law (law of inertia)
+An object stays at rest, or keeps moving in a straight line at constant speed, unless an unbalanced force acts on it. Inertia is the tendency of an object to resist a change in its state of motion. Mass is the measure of inertia. When a bus suddenly stops, passengers move forward because their bodies want to keep moving.
+
+Newton's second law
+The force acting on an object is equal to its mass multiplied by its acceleration. The formula is F = m x a. The SI unit of force is the newton (N). One newton is the force that gives a mass of 1 kg an acceleration of 1 m/s2. A heavier object needs more force to get the same acceleration.
+
+Newton's third law
+For every action there is an equal and opposite reaction. The action and reaction forces act on two different objects. When a rocket pushes gas downward, the gas pushes the rocket upward.
