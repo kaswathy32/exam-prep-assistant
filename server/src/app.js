@@ -1,3 +1,4 @@
+import authRoutes from "./routes/authRoutes.js";
 import express from "express";
 import cors from "cors";
 import chatRoutes from "./routes/chatRoutes.js";
@@ -15,6 +16,8 @@ app.get("/", (req, res) => {
 app.get("/health", (req, res) => {
   res.json({ status: "OK" });
 });
+
+app.use("/api", authRoutes);
 
 app.use("/api", chatRoutes);
 

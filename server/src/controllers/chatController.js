@@ -16,7 +16,7 @@ export async function chat(req, res, next) {
       });
     }
 
-    const result = await runAssistantGraph(input.data.message, TEMP_USER);
+    const result = await runAssistantGraph(input.data.message, req.user);
 
     const reply = {
       answer: result.answer,

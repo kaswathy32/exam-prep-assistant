@@ -1,3 +1,4 @@
+import { lockStudentId } from "../tools/lockStudent.js";
 import { ToolMessage } from "@langchain/core/messages";
 import { llm } from "../llm/groqClient.js";
 import { getStudentProgress, bookDoubtSession } from "../tools/studentTools.js";
@@ -31,10 +32,7 @@ Explain in very simple English.`,
       const selectedTool = toolsByName[call.name];
 
       // Safety lock: always use the logged-in student's ID.
-      const safeCall = {
-        ...call,
-        args: { ...call.args, studentId: currentUser.studentId },
-      };
+            const safeCall = lockStudentId(call, currentUser);
 
       toolMessages.push(await selectedTool.invoke(safeCall));
     } catch (error) {

@@ -28,3 +28,8 @@ export const chatOutputSchema = z.object({
   toolsUsed: z.array(z.string()),
   usedFallback: z.boolean(),
 });
+
+export const loginInputSchema = z.object({
+  email: z.string().trim().toLowerCase().email("Enter a valid email"),
+  password: z.string().min(1, "Password is required").max(100),
+});
