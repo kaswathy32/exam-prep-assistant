@@ -6,3 +6,25 @@ export const doubtAnswerSchema = z.object({
   difficulty: z.enum(["easy", "medium", "hard"]),
   needsTeacher: z.boolean(),
 });
+
+export const chatInputSchema = z.object({
+  message: z
+    .string()
+    .trim()
+    .min(1, "Message cannot be empty")
+    .max(500, "Message is too long (maximum 500 letters)"),
+});
+
+export const chatOutputSchema = z.object({
+  answer: z.string().min(1),
+  agent: z.enum(["rag", "tool", "general"]),
+  sources: z.array(
+    z.object({
+      file: z.string(),
+      lines: z.object({ from: z.number(), to: z.number() }).optional(),
+      distance: z.number(),
+    })
+  ),
+  toolsUsed: z.array(z.string()),
+  usedFallback: z.boolean(),
+});
