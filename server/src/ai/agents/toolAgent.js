@@ -14,6 +14,8 @@ export async function toolAgent(question, currentUser) {
 Use tools when the student asks about progress or wants to book a doubt session.
 The logged-in student is ${currentUser.studentId}. Help only this student.
 If the student asks about another student, politely refuse.
+You cannot send notifications. After a booking, say the teacher must approve it and the student can check the status in My Bookings.
+Show marks exactly as given by the tool. Do not add units like % or /100.
 Explain in very simple English.`,
     ],
     ["human", question],

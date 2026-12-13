@@ -1,3 +1,4 @@
+import bookingRoutes from "./routes/bookingRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import express from "express";
 import cors from "cors";
@@ -20,6 +21,8 @@ app.get("/health", (req, res) => {
 app.use("/api", authRoutes);
 
 app.use("/api", chatRoutes);
+
+app.use("/api", bookingRoutes);
 
 app.use(errorHandler);
 

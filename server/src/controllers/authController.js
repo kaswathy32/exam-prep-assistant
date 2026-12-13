@@ -14,7 +14,7 @@ export async function login(req, res, next) {
       });
     }
 
-    const user = findUserByEmail(input.data.email);
+    const user = await findUserByEmail(input.data.email);
     const passwordOk = user && (await verifyPassword(user, input.data.password));
 
     if (!passwordOk) {

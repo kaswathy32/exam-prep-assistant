@@ -1,32 +1,24 @@
 import { tool } from "@langchain/core/tools";
 import { z } from "zod";
-
-// Fake data for now. Later we will use MongoDB.
-const progressData = {
-  S101: { name: "Anu", marks: { Motion: 85, "Newton's Laws": 52, Units: 78 } },
-  S102: { name: "Ravi", marks: { Motion: 45, "Newton's Laws": 70, Units: 40 } },
-};
-
-// Fake bookings list. Later we will use MongoDB.
-const bookings = [];
+import Progress from "../../models/Progress.js";
+import User from "../../models/User.js";
+import Booking from "../../models/Booking.js";
 
 export const getStudentProgress = tool(
   async ({ studentId }) => {
-    const student = progressData[studentId];
+    const progress = await Progress.findOne({ studentId });
 
-    if (!student) {
+    if (!progress) {
       return JSON.stringify({ error: "Student not found" });
     }
 
-    const weakTopics = Object.entries(student.marks)
-      .filter(([topic, mark]) => mark < 60)
-      .map(([topic, mark]) => topic);
+    const user = await User.findOne({ studentId });
+    const marks = Object.fromEntries(progress.marks.map((m) => [m.topic, m.mark]));
+    const weakTopics = Object.entries(marks)
+      .filter(([, mark]) => mark < 60)
+      .map(([topic]) => topic);
 
-    return JSON.stringify({
-      name: student.name,
-      marks: student.marks,
-      weakTopics,
-    });
+    return JSON.stringify({ name: user?.name ?? studentId, marks, weakTopics });
   },
   {
     name: "getStudentProgress",
@@ -40,19 +32,16 @@ export const getStudentProgress = tool(
 
 export const bookDoubtSession = tool(
   async ({ studentId, topic, date }) => {
-    const booking = {
-      id: bookings.length + 1,
-      studentId,
-      topic,
-      date,
-      status: "pending",
-    };
-
-    bookings.push(booking);
+    const booking = await Booking.create({ studentId, topic, date, status: "pending" });
 
     return JSON.stringify({
       message: "Booking request created. A teacher must approve it.",
-      booking,
+      booking: {
+        id: String(booking._id),
+        topic: booking.topic,
+        date: booking.date,
+        status: booking.status,
+      },
     });
   },
   {
@@ -61,7 +50,7 @@ export const bookDoubtSession = tool(
       "Request a doubt-clearing session with a teacher. The booking stays pending until a teacher approves it.",
     schema: z.object({
       studentId: z.string().describe("The student ID, for example S101"),
-      topic: z.string().describe("The Physics topic of the doubt"),
+      topic: z.string().trim().min(1).max(100).describe("The Physics topic of the doubt"),
       date: z
         .string()
         .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must look like 2026-12-20")
