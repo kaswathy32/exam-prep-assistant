@@ -1,0 +1,10 @@
+body { font-family: system-ui, sans-serif; background: #f4f5fb; margin: 0; color: #222; }
+.wrap { max-width: 800px; margin: 0 auto; padding: 16px; }
+.card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px #0001; }
+input, button { font-size: 15px; padding: 8px 10px; margin: 4px 4px 4px 0; }
+button { cursor: pointer; background: #5b4bdb; color: #fff; border: 0; border-radius: 6px; }
+button.alt { background: #888; }
+.msg { white-space: pre-wrap; padding: 8px 10px; border-radius: 8px; margin: 6px 0; }
+.me { background: #e8e5ff; } .bot { background: #f1f1f1; }
+small { color: #666; display: block; margin-top: 4px; }
+.err { color: #c00; }
