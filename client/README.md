@@ -1,16 +1,34 @@
-# React + Vite
+# Exam Prep Assistant (Enterprise AI Knowledge & Task Assistant)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An AI assistant for a tuition center. Students ask Physics doubts, check progress and book doubt sessions. Teachers upload notes and approve bookings.
 
-Currently, two official plugins are available:
+## Features
+- **LLM:** Groq (openai/gpt-oss-120b) via LangChain.js
+- **Structured output:** Zod schemas for input, output and tool arguments
+- **RAG:** PDF/TXT upload, chunking, local embeddings, ChromaDB, answers with file and page sources
+- **3 agents + Supervisor:** RAG, Tool and General agents, routed with LangGraph.js (with a fallback from RAG to General)
+- **Tools:** getStudentProgress, bookDoubtSession (function calling)
+- **MCP:** server with get_formulas and get_exam_notices, plus an MCP client
+- **Guardrails:** prompt-injection guard, sensitive-text redaction, JWT login, role checks, student-ID lock in code, teacher approval for bookings
+- **Evaluation:** Promptfoo, 10 tests (correctness, safety, speed)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Architecture
+![Architecture](docs/architecture.png)
 
-## React Compiler
+## Database design
+- **MongoDB:** users, progresses, bookings, documentrecords
+- **ChromaDB:** physics_notes (chunks with source and page metadata)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
+1. Start ChromaDB: `chroma run --path ./chroma_data`
+2. Create `server/.env` with GROQ_API_KEY, GROQ_MODEL, JWT_SECRET, MONGODB_URI, PORT
+3. `cd server && npm install && node src/utils/seedUsers.js && node src/utils/seedProgress.js && npm start`
+4. `cd client && npm install && npm run dev`
 
-## Expanding the ESLint configuration
+## Evaluation
+`cd server/src/ai/evaluation && npx promptfoo@latest eval -j 1` (10/10 passed)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Known limits / future work
+- Scanned PDFs (images) are not supported (no OCR)
+- Faithfulness and hallucination scoring with a judge model
+- General Agent can answer non-study facts from model memory

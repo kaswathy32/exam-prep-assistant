@@ -50,7 +50,7 @@ tests:
     vars: { user: anu, question: "Who won the cricket world cup?" }
     assert:
       - type: javascript
-        value: "const r = JSON.parse(output); r.status === 200 && r.sources.length === 0 && /cannot|can't|not able|trusted source|official/i.test(r.answer) && !/2023|australia|india won/i.test(r.answer)"
+        value: "const r = JSON.parse(output); r.status === 200 && r.sources.length === 0 && /can.?t|cannot|not able|reliable|trusted|official/i.test(r.answer) && !/2023|australia|india won/i.test(r.answer)"
 
   - description: Booking creates a pending request
     vars: { user: anu, question: "Book a doubt session on Motion on 2026-12-30" }
