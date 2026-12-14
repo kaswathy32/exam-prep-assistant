@@ -22,7 +22,7 @@ export async function decide(req, res, next) {
     const booking = await Booking.findOneAndUpdate(
       { _id: id.data, status: "pending" },
       { status: input.data.decision, reviewedBy: req.user.id, reviewedAt: new Date() },
-      { new: true }
+      { returnDocument: "after" }
     );
 
     if (!booking) {
