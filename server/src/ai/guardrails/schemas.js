@@ -18,9 +18,10 @@ export const chatInputSchema = z.object({
 export const chatOutputSchema = z.object({
   answer: z.string().min(1),
   agent: z.enum(["rag", "tool", "general"]),
-  sources: z.array(
+   sources: z.array(
     z.object({
       file: z.string(),
+      page: z.number().optional(),
       lines: z.object({ from: z.number(), to: z.number() }).optional(),
       distance: z.number(),
     })
@@ -39,3 +40,5 @@ export const bookingIdSchema = z.string().regex(/^[a-f0-9]{24}$/i, "Invalid book
 export const bookingDecisionSchema = z.object({
   decision: z.enum(["approved", "rejected"]),
 });
+
+export const objectIdSchema = z.string().regex(/^[a-f0-9]{24}$/i, "Invalid id");

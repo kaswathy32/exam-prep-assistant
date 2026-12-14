@@ -1,3 +1,4 @@
+import documentRoutes from "./routes/documentRoutes.js";
 import bookingRoutes from "./routes/bookingRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import express from "express";
@@ -23,6 +24,8 @@ app.use("/api", authRoutes);
 app.use("/api", chatRoutes);
 
 app.use("/api", bookingRoutes);
+
+app.use("/api", documentRoutes);
 
 app.use(errorHandler);
 

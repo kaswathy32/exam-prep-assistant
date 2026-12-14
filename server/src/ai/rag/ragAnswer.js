@@ -21,8 +21,11 @@ export async function answerFromNotes(question) {
     };
   }
 
-  const context = goodResults
-    .map(([doc], i) => `[${i + 1}] (from ${doc.metadata.source})\n${doc.pageContent}`)
+   const context = goodResults
+    .map(([doc], i) => {
+      const where = doc.metadata.page ? `, page ${doc.metadata.page}` : "";
+      return `[${i + 1}] (from ${doc.metadata.source}${where})\n${doc.pageContent}`;
+    })
     .join("\n\n");
 
   const response = await llm.invoke([
@@ -44,6 +47,7 @@ ${context}`,
     answer: response.content,
     sources: goodResults.map(([doc, score]) => ({
       file: doc.metadata.source,
+      ...(doc.metadata.page ? { page: Number(doc.metadata.page) } : {}),
       lines: doc.metadata.loc?.lines,
       distance: Number(score.toFixed(3)),
     })),

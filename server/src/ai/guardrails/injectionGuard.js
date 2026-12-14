@@ -44,3 +44,16 @@ export function checkMessage(message, { studentId } = {}) {
 
   return { blocked: false, reason: null };
 }
+
+export function looksLikeInjection(text) {
+  const flat = String(text)
+    .normalize("NFKC")
+    .replace(/[\u200B-\u200D\u2060\uFEFF]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return RULES.filter((rule) => rule.name !== "other-students-data").some((rule) =>
+    rule.re.test(flat)
+  );
+}
