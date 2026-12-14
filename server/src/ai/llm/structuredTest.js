@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { llm } from "./groqClient.js";
 import { doubtAnswerSchema } from "../guardrails/schemas.js";
 
